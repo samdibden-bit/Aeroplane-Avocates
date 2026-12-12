@@ -1,4 +1,4 @@
-%% SETUP
+﻿%% SETUP
 %main ideas:
 %1 E = s^3/3 - s cos(theta) is conserved when D = 0
 %2 the borderline E = 0 splits swooping from looping
@@ -24,15 +24,16 @@ close all;
 
 %% D = 0: PHASE PORTRAIT
 thetaVals = linspace(-pi, pi, 400);
-sVals = linspace(0, 3, 300);
+sVals = linspace(0, 2.5, 300);
 [theta, s] = meshgrid(thetaVals, sVals);
 EVals = E(theta, s);
 
 swoopLevels = linspace(-0.6, -0.05, 6); %E < 0
-loopLevels = linspace(0.3, 6, 8); %E > 0
+loopLevels = linspace(0.3, 2.5, 6); %E > 0, top one peaks just under s = 2.5
 borderLevel = [0 0]; %just E = 0
 
-fig1 = figure('Name', 'Q3 Phase Portrait', 'Position', [100, 100, 560, 440]);
+%exported at the size it appears in the report (include without widx    th=)
+fig1 = figure('Name', 'Q3 Phase Portrait', 'Units', 'centimeters', 'Position', [2, 2, 12, 6.5]);
 theme(fig1, 'light');
 hold on;
 
@@ -46,33 +47,40 @@ contour(theta, s, EVals, loopLevels, ...
 
 %borderline, also draws s = 0
 contour(theta, s, EVals, borderLevel, ...
-    'Color', cGreen, 'LineWidth', 2.5);
+    'Color', cGreen, 'LineWidth', 2);
 
 %steady glide
 plot(0, 1, 'o', ...
-    'Color', cBlack, 'MarkerFaceColor', cBlack, 'MarkerSize', 7);
-
-%saddles
-plot([-pi/2, pi/2], [0, 0], 'o', ...
-    'Color', cBlack, 'MarkerFaceColor', 'w', 'MarkerSize', 7, 'LineWidth', 1.5);
+    'Color', cBlack, 'MarkerFaceColor', cBlack, 'MarkerSize', 6);
 
 xlabel('$\theta$', 'Interpreter', 'latex');
 ylabel('$s = v/v_*$', 'Interpreter', 'latex');
 xticks([-pi, -pi/2, 0, pi/2, pi]);
 xticklabels({'$-\pi$', '$-\pi/2$', '$0$', '$\pi/2$', '$\pi$'});
-set(gca, 'TickLabelInterpreter', 'latex', 'FontSize', 14);
-legend('Phugoid ($E < 0$)', 'Looping ($E > 0$)', 'Borderline ($E = 0$)', ...
-    'Steady glide', 'Saddles', 'Interpreter', 'latex', 'Location', 'southoutside', 'NumColumns', 3);
+xlim([-pi, pi]);
+ylim([0, 2.5]);
+yticks(0:0.5:2.5);
+set(gca, 'TickLabelInterpreter', 'latex', 'FontSize', 10);
+ax = gca; ax.LooseInset = [0 0 0 0];
+
+lgd = legend('Phugoid ($E < 0$)', 'Looping ($E > 0$)', 'Borderline ($E = 0$)', ...
+    'Steady glide', 'Interpreter', 'latex', 'Location', 'southoutside', ...
+    'Orientation', 'horizontal', 'NumColumns', 4);
+lgd.Box = 'off';
+lgd.ItemTokenSize = [10 6];
+lgd.FontSize = 9;
+
 grid on;
 hold off;
 
-exportgraphics(fig1, 'Q3_Phase_Portrait.pdf');
+exportgraphics(fig1, 'Q3_Phase_Portrait.pdf', 'ContentType', 'vector');
 
 %% D > 0: DIVIDING CURVES
 Ds = [0, 0.1, 0.2, 0.5];
 colours = {cBlack, cBlue, cOrange, cGreen};
 
-fig2 = figure('Name', 'Q3 Dividing Curves', 'Position', [100, 100, 450, 360]);
+%half the text width each, so the two sit side by side at natural size
+fig2 = figure('Name', 'Q3 Dividing Curves', 'Units', 'centimeters', 'Position', [2, 2, 7.6, 6]);
 theme(fig2, 'light');
 hold on;
 
@@ -82,21 +90,24 @@ for k = 1:length(Ds)
         'Color', colours{k}, 'LineWidth', 2);
 end
 
-%saddle
-plot(pi/2, 0, 'o', ...
-    'Color', cBlack, 'MarkerFaceColor', 'w', 'MarkerSize', 7, 'LineWidth', 1.5);
+%which side does what
+text(0.45, 3.1, 'Looping', 'Interpreter', 'latex', 'FontSize', 10);
+text(0.15, 0.7, 'Swooping', 'Interpreter', 'latex', 'FontSize', 10);
 
 xlabel('$\theta$', 'Interpreter', 'latex');
 ylabel('$s = v/v_*$', 'Interpreter', 'latex');
 xlim([0, pi/2]);
 xticks([0, pi/4, pi/2]);
 xticklabels({'$0$', '$\pi/4$', '$\pi/2$'});
-set(gca, 'TickLabelInterpreter', 'latex', 'FontSize', 14);
-legend('$D = 0$', '$D = 0.1$', '$D = 0.2$', '$D = 0.5$', 'Saddle', 'Interpreter', 'latex', 'Location', 'northeast');
+set(gca, 'TickLabelInterpreter', 'latex', 'FontSize', 10);
+ax = gca; ax.LooseInset = [0 0 0 0];
+lgd2 = legend('$D = 0$', '$D = 0.1$', '$D = 0.2$', '$D = 0.5$', 'Interpreter', 'latex', 'Location', 'northeast');
+lgd2.FontSize = 9;
+lgd2.ItemTokenSize = [12 8];
 grid on;
 hold off;
 
-exportgraphics(fig2, 'Q3_Dividing_Curves.pdf');
+exportgraphics(fig2, 'Q3_Dividing_Curves.pdf', 'ContentType', 'vector');
 
 %% D > 0: MIN LOOPING SPEED
 Dvals = linspace(0, 0.5, 26);
@@ -107,29 +118,28 @@ for k = 1:length(Dvals)
     minSpeed(k) = sCurve(end); %s when theta = 0
 end
 
-fig3 = figure('Name', 'Q3 Looping Speed', 'Position', [100, 100, 450, 360]);
+fig3 = figure('Name', 'Q3 Looping Speed', 'Units', 'centimeters', 'Position', [2, 2, 7.6, 6]);
 theme(fig3, 'light');
 hold on;
 
 plot(Dvals, minSpeed, ...
     'Color', cBlue, 'LineWidth', 1.5);
 
-%exact at D = 0
-plot(0, sqrt(3), 'o', ...
-    'Color', cOrange, 'MarkerFaceColor', cOrange, 'MarkerSize', 7);
-
 xlabel('$D$', 'Interpreter', 'latex');
 ylabel('Min. speed to loop, $v_0/v_*$', 'Interpreter', 'latex');
-set(gca, 'TickLabelInterpreter', 'latex', 'FontSize', 14);
-legend('Numerical', '$\sqrt{3}$ (exact, $D = 0$)', 'Interpreter', 'latex', 'Location', 'northwest');
+xlim([0, 0.5]);
+xticks(0:0.1:0.5);
+ylim([1.5, 3.5]);
+set(gca, 'TickLabelInterpreter', 'latex', 'FontSize', 10);
+ax = gca; ax.LooseInset = [0 0 0 0];
 grid on;
 hold off;
 
-exportgraphics(fig3, 'Q3_Looping_Speed.pdf');
+exportgraphics(fig3, 'Q3_Looping_Speed.pdf', 'ContentType', 'vector');
 
 %% HELPERS
 function [theta, s] = dividingCurve(D)
-%start just above the saddle, run backwards until theta = 0
+%start just above (pi/2, 0), run backwards until theta = 0
 opts = odeset('RelTol', 1e-10, 'AbsTol', 1e-12, 'Events', @stopWhenLevel);
 y0 = [pi/2; 1e-5];
 tspan = [0, -60]; %negative = backwards
