@@ -32,7 +32,7 @@ swoopLevels = linspace(-0.6, -0.05, 6); %E < 0
 loopLevels = linspace(0.3, 2.5, 6); %E > 0, top one peaks just under s = 2.5
 borderLevel = [0 0]; %just E = 0
 
-%exported at the size it appears in the report (include without widx    th=)
+%exported at the size it appears in the report
 fig1 = figure('Name', 'Q3 Phase Portrait', 'Units', 'centimeters', 'Position', [2, 2, 12, 6.5]);
 theme(fig1, 'light');
 hold on;

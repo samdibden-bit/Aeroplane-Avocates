@@ -18,7 +18,7 @@ Dmarks = 0:4;
 thetaMarks = -atan(Dmarks);
 sMarks = (1 + Dmarks.^2).^(-1/4);
 
-%exported at the size it appears in the report (include without width=)
+%exported at the size it appears in the report
 fig1 = figure('Name', 'Q2 Equilibria', 'Units', 'centimeters', 'Position', [2, 2, 12, 4.5]);
 theme(fig1, 'light');
 hold on;
